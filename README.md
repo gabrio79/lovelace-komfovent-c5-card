@@ -1,0 +1,123 @@
+# Komfovent VMC Card for Home Assistant
+
+[![GitHub Release](https://img.shields.io/github/release/gabrio79/lovelace-komfovent-card.svg?style=flat-square)](https://github.com/gabrio79/lovelace-komfovent-card/releases)
+[![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?style=flat-square)](https://hacs.xyz/docs/faq/custom_repositories)
+[![License](https://img.shields.io/github/license/gabrio79/lovelace-komfovent-card.svg?style=flat-square)](LICENSE)
+
+A native, responsive, animated SVG Lovelace card (`custom:komfovent-card`) to monitor a **Komfovent C5** ventilation unit (AHU/VMC) in Home Assistant — designed to pair with [siku2/hass-komfovent-c5](https://github.com/siku2/hass-komfovent-c5).
+
+<img width="3864" height="1848" alt="Komfovent VMC Card preview" src="https://github.com/user-attachments/assets/8bda84c9-6ba8-4895-9a86-f62958b1908a" />
+
+## Features
+
+- **100% Vector (SVG):** Crisp scaling across phones, tablets, and desktops with zero distortion.
+- **Theme-Aware:** Automatically adapts to Home Assistant light and dark themes using CSS variables.
+- **Hardware-Accelerated Animations:** Smooth CSS rotations for supply/exhaust fans and the rotary heat exchanger, proportional to live speeds.
+- **Filter Status Indicators:** Displays outdoor and extract filter clogging (`%` with progressive fill) or binary clean/dirty status with color thresholds and alert indicator.
+- **Zero External Dependencies:** No `card-mod` or external raster images required.
+
+---
+
+## Installation
+
+### Option 1: HACS (Recommended)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gabrio79&repository=lovelace-komfovent-card&category=plugin)
+
+1. Open **HACS** in Home Assistant.
+2. Click the three dots (top right) → **Custom repositories**.
+3. Add `https://github.com/gabrio79/lovelace-komfovent-card` with category **Dashboard** (or **Lovelace / Plugin**).
+4. Search for **Komfovent VMC Card** and click **Download**.
+5. Reload your browser (`Ctrl + F5` or `Cmd + Shift + R`).
+
+### Option 2: Manual Installation
+
+1. Download `komfovent-card.js` from the [latest release](https://github.com/gabrio79/lovelace-komfovent-card/releases/latest) and copy it to `/config/www/komfovent-card.js`.
+2. In Home Assistant, go to **Settings → Dashboards → ⋮ → Resources → Add Resource**:
+   - **URL:** `/local/komfovent-card.js`
+   - **Resource Type:** `JavaScript Module`
+3. Hard-refresh your browser.
+
+---
+
+## Dashboard YAML Configuration
+
+```yaml
+type: vertical-stack
+cards:
+  - type: custom:komfovent-card
+    title: Komfovent AHU
+    # Temperatures
+    t_outdoor: sensor.komfovent_outdoor_temperature
+    t_supply: sensor.komfovent_supply_temperature
+    t_extract: sensor.komfovent_extract_temperature
+    t_exhaust: sensor.komfovent_exhaust_temperature
+    # Setpoints
+    set_supply: sensor.komfovent_supply_temperature_setpoint
+    set_extract: sensor.komfovent_extract_temperature_setpoint
+    # Airflow
+    flow_supply: sensor.komfovent_supply_airflow
+    flow_extract: sensor.komfovent_extract_airflow
+    # Fans
+    fan_supply: sensor.komfovent_supply_fan_level
+    fan_extract: sensor.komfovent_extract_fan_level
+    # Heat Exchanger
+    rotor: sensor.komfovent_heat_exchanger_level
+    efficiency: sensor.komfovent_heat_exchanger_efficiency
+    # Auxiliaries
+    heater: sensor.komfovent_electric_heater_level
+    aqi: sensor.komfovent_air_quality_level
+    # Filters (supports % impurity sensors OR binary_sensor.*_filter_dirty)
+    filter_outdoor: sensor.komfovent_outdoor_air_filter_impurity
+    filter_extract: sensor.komfovent_extract_air_filter_impurity
+
+  - type: entities
+    title: AHU Operations & Controls
+    show_header_toggle: false
+    entities:
+      - entity: switch.komfovent_ahu_power
+        name: Unit Power
+        icon: mdi:power
+      - entity: select.komfovent_operation_mode
+        name: Operating Mode
+        icon: mdi:tune-vertical
+      - entity: select.komfovent_temperature_control_mode
+        name: Temperature Control
+        icon: mdi:thermometer-auto
+      - type: divider
+      - entity: sensor.komfovent_active_alarms
+        name: Active Alarms
+        icon: mdi:alert-circle-outline
+```
+
+---
+
+## Configuration Reference
+
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | string | Optional | Header title shown at top of the card |
+| `t_outdoor` | entity_id | Optional | Outdoor air temperature intake (°C) |
+| `t_supply` | entity_id | Optional | Supply air temperature into rooms (°C) |
+| `t_extract` | entity_id | Optional | Extract air temperature from rooms (°C) |
+| `t_exhaust` | entity_id | Optional | Exhaust air temperature blown outside (°C) |
+| `set_supply` | entity_id | Optional | Supply temperature setpoint (°C) |
+| `set_extract` | entity_id | Optional | Extract temperature setpoint (°C) |
+| `flow_supply` | entity_id | Optional | Supply airflow rate (m³/h) |
+| `flow_extract` | entity_id | Optional | Extract airflow rate (m³/h) |
+| `fan_supply` | entity_id | Optional | Supply fan speed percentage (0–100%) |
+| `fan_extract` | entity_id | Optional | Extract fan speed percentage (0–100%) |
+| `rotor` | entity_id | Optional | Rotary exchanger speed percentage (0–100%) |
+| `efficiency` | entity_id | Optional | Heat recovery efficiency percentage (%) |
+| `heater` | entity_id | Optional | Electric/water heater level percentage (%) |
+| `aqi` | entity_id | Optional | Air Quality Index / VOC sensor reading |
+| `filter_outdoor` | entity_id | Optional | Outdoor air filter impurity (%) or binary dirty status (`on`/`off`) |
+| `filter_extract` | entity_id | Optional | Extract air filter impurity (%) or binary dirty status (`on`/`off`) |
+
+> **Filter color thresholds:** Green (`< 60%` or `OK`), Orange (`60–79%`), Red with alert dot (`≥ 80%` or `Dirty`).
+
+---
+
+## Bonus: Telegram Alerts Package
+
+A ready-to-use Home Assistant package for Telegram alerts on active/cleared alarms and dirty filters is included in [`packages/komfovent_c5_telegram_alerts.yaml`](./packages/komfovent_c5_telegram_alerts.yaml).
