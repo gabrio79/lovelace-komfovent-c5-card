@@ -1,12 +1,12 @@
-# Komfovent VMC Card for Home Assistant
+# Komfovent C5 Card for Home Assistant
 
-[![GitHub Release](https://img.shields.io/github/release/gabrio79/lovelace-komfovent-card.svg?style=flat-square)](https://github.com/gabrio79/lovelace-komfovent-card/releases)
+[![GitHub Release](https://img.shields.io/github/release/gabrio79/lovelace-komfovent-c5-card.svg?style=flat-square)](https://github.com/gabrio79/lovelace-komfovent-c5-card/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?style=flat-square)](https://hacs.xyz/docs/faq/custom_repositories)
-[![License](https://img.shields.io/github/license/gabrio79/lovelace-komfovent-card.svg?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/github/license/gabrio79/lovelace-komfovent-c5-card.svg?style=flat-square)](LICENSE)
 
-A native, responsive, animated SVG Lovelace card (`custom:komfovent-card`) to monitor a **Komfovent C5** ventilation unit (AHU/VMC) in Home Assistant — designed to pair with [siku2/hass-komfovent-c5](https://github.com/siku2/hass-komfovent-c5).
+A native, responsive, animated SVG Lovelace card (`custom:komfovent-c5-card`) to monitor a **Komfovent C5** ventilation unit (AHU/VMC) in Home Assistant — designed to pair with [siku2/hass-komfovent-c5](https://github.com/siku2/hass-komfovent-c5).
 
-<img width="3864" height="1848" alt="Komfovent VMC Card preview" src="https://github.com/user-attachments/assets/8bda84c9-6ba8-4895-9a86-f62958b1908a" />
+<img width="3864" height="1848" alt="Komfovent C5 Card preview" src="https://github.com/user-attachments/assets/8bda84c9-6ba8-4895-9a86-f62958b1908a" />
 
 ## Features
 
@@ -22,19 +22,19 @@ A native, responsive, animated SVG Lovelace card (`custom:komfovent-card`) to mo
 
 ### Option 1: HACS (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gabrio79&repository=lovelace-komfovent-card&category=plugin)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gabrio79&repository=lovelace-komfovent-c5-card&category=plugin)
 
 1. Open **HACS** in Home Assistant.
 2. Click the three dots (top right) → **Custom repositories**.
-3. Add `https://github.com/gabrio79/lovelace-komfovent-card` with category **Dashboard** (or **Lovelace / Plugin**).
-4. Search for **Komfovent VMC Card** and click **Download**.
+3. Add `https://github.com/gabrio79/lovelace-komfovent-c5-card` with category **Dashboard** (or **Lovelace / Plugin**).
+4. Search for **Komfovent C5 Card** and click **Download**.
 5. Reload your browser (`Ctrl + F5` or `Cmd + Shift + R`).
 
 ### Option 2: Manual Installation
 
-1. Download `komfovent-card.js` from the [latest release](https://github.com/gabrio79/lovelace-komfovent-card/releases/latest) and copy it to `/config/www/komfovent-card.js`.
+1. Download `komfovent-c5-card.js` from the [latest release](https://github.com/gabrio79/lovelace-komfovent-c5-card/releases/latest) and copy it to `/config/www/komfovent-c5-card.js`.
 2. In Home Assistant, go to **Settings → Dashboards → ⋮ → Resources → Add Resource**:
-   - **URL:** `/local/komfovent-card.js`
+   - **URL:** `/local/komfovent-c5-card.js`
    - **Resource Type:** `JavaScript Module`
 3. Hard-refresh your browser.
 
@@ -45,7 +45,7 @@ A native, responsive, animated SVG Lovelace card (`custom:komfovent-card`) to mo
 ```yaml
 type: vertical-stack
 cards:
-  - type: custom:komfovent-card
+  - type: custom:komfovent-c5-card
     title: Komfovent AHU
     # Temperatures
     t_outdoor: sensor.komfovent_outdoor_temperature

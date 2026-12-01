@@ -1,6 +1,6 @@
 {
-  "name": "Komfovent VMC Card",
-  "filename": "komfovent-card.js",
+  "name": "Komfovent C5 Card",
+  "filename": "komfovent-c5-card.js",
   "content_in_root": true,
   "render_readme": true
 }

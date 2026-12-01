@@ -1,4 +1,4 @@
-class KomfoventCard extends HTMLElement {
+class KomfoventC5Card extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
@@ -265,7 +265,7 @@ class KomfoventCard extends HTMLElement {
               <polygon points="220,185 240,195 220,205" fill="none" stroke="${filterOutdoor ? filterOutdoor.stroke : 'currentColor'}" stroke-width="${filterOutdoor && filterOutdoor.available ? '1.8' : '1.5'}" />
               ${filterOutdoor && filterOutdoor.isDirty ? '<circle cx="261" cy="174" r="4" fill="#f44336" class="filter-alert" />' : ''}
             </g>
-            ${filterOutdoor ? `<text x="240" y="235" text-anchor="middle" class="txt-val" style="fill:${filterOutdoor.color};">${filterOutdoor.label}</text>` : ''}
+            ${filterOutdoor ? `<text x="240" y="235" text-anchor="middle" class="txt-val" style="fill:${filterOutdoor.color};">Filter: ${filterOutdoor.label}</text>` : ''}
 
             <!-- EXHAUST FAN -->
             <rect x="215" y="80" width="50" height="50" class="box-component" />
@@ -298,7 +298,7 @@ class KomfoventCard extends HTMLElement {
               <polygon points="480,95 460,105 480,115" fill="none" stroke="${filterExtract ? filterExtract.stroke : 'currentColor'}" stroke-width="${filterExtract && filterExtract.available ? '1.8' : '1.5'}" />
               ${filterExtract && filterExtract.isDirty ? '<circle cx="481" cy="84" r="4" fill="#f44336" class="filter-alert" />' : ''}
             </g>
-            ${filterExtract ? `<text x="460" y="73" text-anchor="middle" class="txt-val" style="fill:${filterExtract.color};">${filterExtract.label}</text>` : ''}
+            ${filterExtract ? `<text x="460" y="73" text-anchor="middle" class="txt-val" style="fill:${filterExtract.color};">Filter: ${filterExtract.label}</text>` : ''}
 
             <!-- SUPPLY FAN -->
             <rect x="435" y="170" width="50" height="50" class="box-component" />
@@ -350,10 +350,10 @@ class KomfoventCard extends HTMLElement {
   }
 }
 
-customElements.define('komfovent-card', KomfoventCard);
+customElements.define('komfovent-c5-card', KomfoventC5Card);
 window.customCards = window.customCards || [];
 window.customCards.push({
-  type: 'komfovent-card',
-  name: 'Komfovent VMC Card',
+  type: 'komfovent-c5-card',
+  name: 'Komfovent C5 Card',
   description: 'Dynamic SVG schematic card for Komfovent C5 AHU with configurable entities'
 });
