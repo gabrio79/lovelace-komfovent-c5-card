@@ -1,0 +1,17 @@
+{
+  "outdoor_zone": "ESTERNO",
+  "room_zone": "AMBIENTE",
+  "exhaust": "Espulsione",
+  "outdoor": "Esterna",
+  "extract": "Ripresa",
+  "supply": "Mandata",
+  "set": "Set",
+  "rotor": "Rotore",
+  "efficiency": "Eff",
+  "aqi": "AQI",
+  "filter": "Filtro",
+  "filter_ok": "OK",
+  "filter_dirty": "Sporco",
+  "outdoor_filter_title": "Filtro aria esterna",
+  "extract_filter_title": "Filtro aria di ripresa"
+}

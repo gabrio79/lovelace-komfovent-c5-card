@@ -21,6 +21,7 @@ A native, responsive, animated SVG Lovelace card (`custom:komfovent-c5-card`) to
 - **Theme-Aware:** Automatically adapts to Home Assistant light and dark themes using CSS variables.
 - **Hardware-Accelerated Animations:** Smooth CSS rotations for supply/exhaust fans and the rotary heat exchanger, proportional to live speeds.
 - **Filter Status Indicators:** Displays outdoor and extract filter clogging (`%` with progressive fill) or binary clean/dirty status with color thresholds and alert indicator.
+- **Multi-Language (i18n):** Automatically follows Home Assistant's language (`en`, `it`, `de` included via `translations/*.json`), with optional manual `language` override.
 - **Zero External Dependencies:** No `card-mod` or external raster images required.
 
 ---
@@ -104,6 +105,7 @@ cards:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | string | Optional | Header title shown at top of the card |
+| `language` | string | Optional | Language override (`en`, `it`, `de`). Defaults to Home Assistant's active locale |
 | `t_outdoor` | entity_id | Optional | Outdoor air temperature intake (°C) |
 | `t_supply` | entity_id | Optional | Supply air temperature into rooms (°C) |
 | `t_extract` | entity_id | Optional | Extract air temperature from rooms (°C) |
@@ -128,3 +130,14 @@ cards:
 ## Bonus: Telegram Alerts Package
 
 A ready-to-use Home Assistant package for Telegram alerts on active/cleared alarms and dirty filters is included in [`packages/komfovent_c5_telegram_alerts.yaml`](./packages/komfovent_c5_telegram_alerts.yaml).
+
+---
+
+## Translations
+
+UI labels are maintained as JSON files under [`translations/`](./translations/) (`en.json`, `it.json`, `de.json`) and bundled into `komfovent-c5-card.js` so the card remains a zero-dependency single-file HACS/Marketplace plugin.
+
+To add a new language:
+1. Copy `translations/en.json` to `translations/<lang>.json` and translate the values.
+2. Run `node scripts/sync-translations.mjs` to sync the bundle.
+3. Open a pull request.

@@ -1,0 +1,17 @@
+{
+  "outdoor_zone": "OUTDOOR",
+  "room_zone": "ROOM",
+  "exhaust": "Exhaust",
+  "outdoor": "Outdoor",
+  "extract": "Extract",
+  "supply": "Supply",
+  "set": "Set",
+  "rotor": "Rotor",
+  "efficiency": "Eff",
+  "aqi": "AQI",
+  "filter": "Filter",
+  "filter_ok": "OK",
+  "filter_dirty": "Dirty",
+  "outdoor_filter_title": "Outdoor Air Filter",
+  "extract_filter_title": "Extract Air Filter"
+}

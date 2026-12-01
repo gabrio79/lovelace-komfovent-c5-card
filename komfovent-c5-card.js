@@ -1,3 +1,59 @@
+/* TRANSLATIONS_START */
+const KOMFOVENT_C5_TRANSLATIONS = {
+  "de": {
+    "outdoor_zone": "AUSSEN",
+    "room_zone": "RAUM",
+    "exhaust": "Fortluft",
+    "outdoor": "Außenluft",
+    "extract": "Abluft",
+    "supply": "Zuluft",
+    "set": "Soll",
+    "rotor": "Rotor",
+    "efficiency": "Eff",
+    "aqi": "AQI",
+    "filter": "Filter",
+    "filter_ok": "OK",
+    "filter_dirty": "Schmutzig",
+    "outdoor_filter_title": "Außenluftfilter",
+    "extract_filter_title": "Abluftfilter"
+  },
+  "en": {
+    "outdoor_zone": "OUTDOOR",
+    "room_zone": "ROOM",
+    "exhaust": "Exhaust",
+    "outdoor": "Outdoor",
+    "extract": "Extract",
+    "supply": "Supply",
+    "set": "Set",
+    "rotor": "Rotor",
+    "efficiency": "Eff",
+    "aqi": "AQI",
+    "filter": "Filter",
+    "filter_ok": "OK",
+    "filter_dirty": "Dirty",
+    "outdoor_filter_title": "Outdoor Air Filter",
+    "extract_filter_title": "Extract Air Filter"
+  },
+  "it": {
+    "outdoor_zone": "ESTERNO",
+    "room_zone": "AMBIENTE",
+    "exhaust": "Espulsione",
+    "outdoor": "Esterna",
+    "extract": "Ripresa",
+    "supply": "Mandata",
+    "set": "Set",
+    "rotor": "Rotore",
+    "efficiency": "Eff",
+    "aqi": "AQI",
+    "filter": "Filtro",
+    "filter_ok": "OK",
+    "filter_dirty": "Sporco",
+    "outdoor_filter_title": "Filtro aria esterna",
+    "extract_filter_title": "Filtro aria di ripresa"
+  }
+};
+/* TRANSLATIONS_END */
+
 class KomfoventC5Card extends HTMLElement {
   constructor() {
     super();
@@ -12,6 +68,8 @@ class KomfoventC5Card extends HTMLElement {
     // Read dynamic entity mappings passed from Lovelace YAML
     this._config = {
       title: config.title || '',
+      // Optional language override (e.g. 'en', 'it', 'de'); defaults to Home Assistant locale
+      language: config.language || null,
       // Temperature sensors
       t_outdoor: config.t_outdoor || null,
       t_supply: config.t_supply || null,
@@ -42,6 +100,33 @@ class KomfoventC5Card extends HTMLElement {
   set hass(hass) {
     this._hass = hass;
     this.render();
+  }
+
+  getLanguage() {
+    const raw = (
+      this._config?.language ||
+      this._hass?.locale?.language ||
+      this._hass?.language ||
+      'en'
+    );
+    const normalized = String(raw).toLowerCase().replace('_', '-');
+    if (KOMFOVENT_C5_TRANSLATIONS[normalized]) {
+      return normalized;
+    }
+    const base = normalized.split('-')[0];
+    if (KOMFOVENT_C5_TRANSLATIONS[base]) {
+      return base;
+    }
+    return 'en';
+  }
+
+  t(key) {
+    const lang = this.getLanguage();
+    return (
+      KOMFOVENT_C5_TRANSLATIONS[lang]?.[key] ??
+      KOMFOVENT_C5_TRANSLATIONS.en?.[key] ??
+      key
+    );
   }
 
   getVal(entityId, decimals = 1) {
@@ -101,7 +186,7 @@ class KomfoventC5Card extends HTMLElement {
     if (['on', 'dirty', 'problem', 'true', 'change', 'replace'].includes(normalized)) {
       return {
         available: true,
-        label: 'Dirty',
+        label: this.t('filter_dirty'),
         color: '#f44336',
         stroke: '#f44336',
         fillPct: 100,
@@ -111,7 +196,7 @@ class KomfoventC5Card extends HTMLElement {
     if (['off', 'clean', 'ok', 'false'].includes(normalized)) {
       return {
         available: true,
-        label: 'OK',
+        label: this.t('filter_ok'),
         color: '#4caf50',
         stroke: '#4caf50',
         fillPct: 0,
@@ -214,7 +299,7 @@ class KomfoventC5Card extends HTMLElement {
 
         .wireframe { stroke: var(--divider-color, #ccc); fill: none; }
         .box-component { fill: var(--card-background-color, #fff); stroke: var(--primary-text-color, #333); stroke-width: 1.5; }
-        
+
         @keyframes spin {
           100% { transform: rotate(360deg); }
         }
@@ -240,34 +325,34 @@ class KomfoventC5Card extends HTMLElement {
       </style>
 
       <ha-card>
-        ${this._config.title ? `<div class="card-header">${this._config.title}</div>` : ''}
+        ${this._config.title ? `<div class="card-header">${this.escapeHtml(this._config.title)}</div>` : ''}
         <div class="svg-container">
           <svg viewBox="0 0 700 300">
             <!-- UPPER DUCT: Extract -> Exhaust -->
-            <path d="M 555 105 L 130 105" stroke="#03a9f4" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
+            <path d="M 552 105 L 130 105" stroke="#03a9f4" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
             <polygon points="120,105 135,97 135,113" fill="#03a9f4" />
 
             <!-- LOWER DUCT: Outdoor -> Supply -->
-            <path d="M 130 195 L 555 195" stroke="#ff7043" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
-            <polygon points="565,195 550,187 550,203" fill="#ff7043" />
+            <path d="M 130 195 L 552 195" stroke="#ff7043" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
+            <polygon points="562,195 547,187 547,203" fill="#ff7043" />
 
             <!-- MAIN CASING -->
             <rect x="195" y="60" width="310" height="180" rx="4" class="wireframe" stroke-width="1.8" stroke-dasharray="5,4" />
 
             <!-- ZONE LABELS -->
-            <text x="130" y="155" text-anchor="middle" class="txt-label">OUTDOOR</text>
-            <text x="558" y="155" text-anchor="middle" class="txt-label">ROOM</text>
+            <text x="130" y="155" text-anchor="middle" class="txt-label">${this.t('outdoor_zone')}</text>
+            <text x="558" y="155" text-anchor="middle" class="txt-label">${this.t('room_zone')}</text>
 
             <!-- OUTDOOR AIR FILTER -->
             <g>
-              <title>Outdoor Air Filter${filterOutdoor ? `: ${filterOutdoor.label}` : ''}</title>
+              <title>${this.t('outdoor_filter_title')}${filterOutdoor ? `: ${filterOutdoor.label}` : ''}</title>
               <rect x="215" y="170" width="50" height="50" class="box-component"${filterOutdoor && filterOutdoor.isDirty ? ' style="stroke:#f44336;stroke-width:2;"' : ''} />
               ${filterOutdoor && filterOutdoor.available && outdoorFillH > 0 ? `<rect x="216" y="${outdoorFillY.toFixed(1)}" width="48" height="${outdoorFillH.toFixed(1)}" fill="${filterOutdoor.color}" opacity="0.22" />` : ''}
               <polygon points="220,175 260,195 220,215" fill="none" stroke="${filterOutdoor ? filterOutdoor.stroke : 'currentColor'}" stroke-width="${filterOutdoor && filterOutdoor.available ? '1.8' : '1.5'}" />
               <polygon points="220,185 240,195 220,205" fill="none" stroke="${filterOutdoor ? filterOutdoor.stroke : 'currentColor'}" stroke-width="${filterOutdoor && filterOutdoor.available ? '1.8' : '1.5'}" />
               ${filterOutdoor && filterOutdoor.isDirty ? '<circle cx="261" cy="174" r="4" fill="#f44336" class="filter-alert" />' : ''}
             </g>
-            ${filterOutdoor ? `<text x="240" y="235" text-anchor="middle" class="txt-val" style="fill:${filterOutdoor.color};">Filter: ${filterOutdoor.label}</text>` : ''}
+            ${filterOutdoor ? `<text x="240" y="235" text-anchor="middle" class="txt-val" style="fill:${filterOutdoor.color};">${this.t('filter')}: ${filterOutdoor.label}</text>` : ''}
 
             <!-- EXHAUST FAN -->
             <rect x="215" y="80" width="50" height="50" class="box-component" />
@@ -288,19 +373,19 @@ class KomfoventC5Card extends HTMLElement {
               <path d="M 330 150 A 20 20 0 0 1 370 150" fill="none" stroke="${rotorLevel > 0 ? '#4caf50' : 'currentColor'}" stroke-width="2.5" />
               <path d="M 370 150 A 20 20 0 0 1 330 150" fill="none" stroke="${rotorLevel > 0 ? '#4caf50' : 'currentColor'}" stroke-width="2.5" />
             </g>
-            ${this._config.rotor ? `<text x="350" y="52" text-anchor="middle" class="txt-val">Rotor: ${rotorLevel.toFixed(1)}%</text>` : ''}
-            ${this._config.efficiency && eff !== null ? `<text x="350" y="258" text-anchor="middle" class="txt-val" style="fill:#4caf50;">Eff: ${eff}</text>` : ''}
+            ${this._config.rotor ? `<text x="350" y="52" text-anchor="middle" class="txt-val">${this.t('rotor')}: ${rotorLevel.toFixed(1)}%</text>` : ''}
+            ${this._config.efficiency && eff !== null ? `<text x="350" y="258" text-anchor="middle" class="txt-val" style="fill:#4caf50;">${this.t('efficiency')}: ${eff}</text>` : ''}
 
             <!-- EXTRACT AIR FILTER -->
             <g>
-              <title>Extract Air Filter${filterExtract ? `: ${filterExtract.label}` : ''}</title>
+              <title>${this.t('extract_filter_title')}${filterExtract ? `: ${filterExtract.label}` : ''}</title>
               <rect x="435" y="80" width="50" height="50" class="box-component"${filterExtract && filterExtract.isDirty ? ' style="stroke:#f44336;stroke-width:2;"' : ''} />
               ${filterExtract && filterExtract.available && extractFillH > 0 ? `<rect x="436" y="${extractFillY.toFixed(1)}" width="48" height="${extractFillH.toFixed(1)}" fill="${filterExtract.color}" opacity="0.22" />` : ''}
               <polygon points="480,85 440,105 480,125" fill="none" stroke="${filterExtract ? filterExtract.stroke : 'currentColor'}" stroke-width="${filterExtract && filterExtract.available ? '1.8' : '1.5'}" />
               <polygon points="480,95 460,105 480,115" fill="none" stroke="${filterExtract ? filterExtract.stroke : 'currentColor'}" stroke-width="${filterExtract && filterExtract.available ? '1.8' : '1.5'}" />
               ${filterExtract && filterExtract.isDirty ? '<circle cx="481" cy="84" r="4" fill="#f44336" class="filter-alert" />' : ''}
             </g>
-            ${filterExtract ? `<text x="460" y="73" text-anchor="middle" class="txt-val" style="fill:${filterExtract.color};">Filter: ${filterExtract.label}</text>` : ''}
+            ${filterExtract ? `<text x="460" y="73" text-anchor="middle" class="txt-val" style="fill:${filterExtract.color};">${this.t('filter')}: ${filterExtract.label}</text>` : ''}
 
             <!-- SUPPLY FAN -->
             <rect x="435" y="170" width="50" height="50" class="box-component" />
@@ -326,21 +411,21 @@ class KomfoventC5Card extends HTMLElement {
 
             <!-- SENSOR READINGS -->
             <!-- Top Left: Exhaust Air -->
-            ${this._config.t_exhaust ? `<text x="25" y="80" class="txt-title c-exhaust">Exhaust: ${tExhaust !== null ? `${tExhaust} °C` : '--'}</text>` : ''}
+            ${this._config.t_exhaust ? `<text x="20" y="80" class="txt-title c-exhaust">${this.t('exhaust')}: ${tExhaust !== null ? `${tExhaust} °C` : '--'}</text>` : ''}
 
             <!-- Bottom Left: Outdoor Air -->
-            ${this._config.t_outdoor ? `<text x="25" y="215" class="txt-title c-outdoor">Outdoor: ${tOutdoor !== null ? `${tOutdoor} °C` : '--'}</text>` : ''}
+            ${this._config.t_outdoor ? `<text x="20" y="215" class="txt-title c-outdoor">${this.t('outdoor')}: ${tOutdoor !== null ? `${tOutdoor} °C` : '--'}</text>` : ''}
 
             <!-- Top Right: Extract Air -->
-            ${this._config.t_extract ? `<text x="675" y="55" text-anchor="end" class="txt-title c-extract">Extract: ${tExtract !== null ? `${tExtract} °C` : '--'}</text>` : ''}
-            ${this._config.set_extract && setExtract !== null ? `<text x="675" y="73" text-anchor="end" class="txt-sub">Set: ${setExtract} °C</text>` : ''}
-            ${this._config.flow_extract && flowExtract !== null ? `<text x="675" y="90" text-anchor="end" class="txt-sub">${flowExtract} m³/h</text>` : ''}
-            ${this._config.aqi && aqi !== null ? `<text x="675" y="107" text-anchor="end" class="txt-sub">AQI: ${aqi}</text>` : ''}
+            ${this._config.t_extract ? `<text x="680" y="55" text-anchor="end" class="txt-title c-extract">${this.t('extract')}: ${tExtract !== null ? `${tExtract} °C` : '--'}</text>` : ''}
+            ${this._config.set_extract && setExtract !== null ? `<text x="680" y="73" text-anchor="end" class="txt-sub">${this.t('set')}: ${setExtract} °C</text>` : ''}
+            ${this._config.flow_extract && flowExtract !== null ? `<text x="680" y="90" text-anchor="end" class="txt-sub">${flowExtract} m³/h</text>` : ''}
+            ${this._config.aqi && aqi !== null ? `<text x="680" y="107" text-anchor="end" class="txt-sub">${this.t('aqi')}: ${this.escapeHtml(aqi)}</text>` : ''}
 
             <!-- Bottom Right: Supply Air -->
-            ${this._config.t_supply ? `<text x="675" y="200" text-anchor="end" class="txt-title c-supply">Supply: ${tSupply !== null ? `${tSupply} °C` : '--'}</text>` : ''}
-            ${this._config.set_supply && setSupply !== null ? `<text x="675" y="218" text-anchor="end" class="txt-sub">Set: ${setSupply} °C</text>` : ''}
-            ${this._config.flow_supply && flowSupply !== null ? `<text x="675" y="235" text-anchor="end" class="txt-sub">${flowSupply} m³/h</text>` : ''}
+            ${this._config.t_supply ? `<text x="680" y="200" text-anchor="end" class="txt-title c-supply">${this.t('supply')}: ${tSupply !== null ? `${tSupply} °C` : '--'}</text>` : ''}
+            ${this._config.set_supply && setSupply !== null ? `<text x="680" y="218" text-anchor="end" class="txt-sub">${this.t('set')}: ${setSupply} °C</text>` : ''}
+            ${this._config.flow_supply && flowSupply !== null ? `<text x="680" y="235" text-anchor="end" class="txt-sub">${flowSupply} m³/h</text>` : ''}
           </svg>
         </div>
       </ha-card>

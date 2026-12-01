@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.1.0] - 2026-12-02
+
+### Added
+- Multi-language support (`en`, `it`, `de`) driven by JSON source files in `translations/*.json`, automatically following Home Assistant's active locale with optional `language` YAML override.
+- Zero-dependency sync script (`scripts/sync-translations.mjs`) and CI validation check to keep `translations/*.json` in sync with the single-file bundle `komfovent-c5-card.js`.
+
 ## [v1.0.1] - 2026-12-02
 
 ### Added
