@@ -1,6 +1,4 @@
 {
   "name": "Komfovent C5 Card",
-  "filename": "komfovent-c5-card.js",
-  "content_in_root": true,
-  "render_readme": true
+  "filename": "komfovent-c5-card.js"
 }

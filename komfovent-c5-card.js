@@ -176,11 +176,13 @@ class KomfoventC5Card extends HTMLElement {
           display: block;
         }
         ha-card {
+          display: block;
           padding: 16px;
           border-radius: var(--ha-card-border-radius, 16px);
           background: var(--ha-card-background, var(--card-background-color, #fff));
           box-shadow: var(--ha-card-box-shadow, none);
           box-sizing: border-box;
+          color: var(--primary-text-color, #212121);
           font-family: inherit;
         }
         .card-header {
@@ -242,19 +244,19 @@ class KomfoventC5Card extends HTMLElement {
         <div class="svg-container">
           <svg viewBox="0 0 700 300">
             <!-- UPPER DUCT: Extract -> Exhaust -->
-            <path d="M 570 105 L 130 105" stroke="#03a9f4" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
+            <path d="M 555 105 L 130 105" stroke="#03a9f4" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
             <polygon points="120,105 135,97 135,113" fill="#03a9f4" />
 
             <!-- LOWER DUCT: Outdoor -> Supply -->
-            <path d="M 130 195 L 570 195" stroke="#ff7043" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
-            <polygon points="580,195 565,187 565,203" fill="#ff7043" />
+            <path d="M 130 195 L 555 195" stroke="#ff7043" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.8" />
+            <polygon points="565,195 550,187 550,203" fill="#ff7043" />
 
             <!-- MAIN CASING -->
             <rect x="195" y="60" width="310" height="180" rx="4" class="wireframe" stroke-width="1.8" stroke-dasharray="5,4" />
 
             <!-- ZONE LABELS -->
             <text x="130" y="155" text-anchor="middle" class="txt-label">OUTDOOR</text>
-            <text x="570" y="155" text-anchor="middle" class="txt-label">ROOM</text>
+            <text x="558" y="155" text-anchor="middle" class="txt-label">ROOM</text>
 
             <!-- OUTDOOR AIR FILTER -->
             <g>

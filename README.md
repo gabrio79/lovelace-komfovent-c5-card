@@ -6,7 +6,14 @@
 
 A native, responsive, animated SVG Lovelace card (`custom:komfovent-c5-card`) to monitor a **Komfovent C5** ventilation unit (AHU/VMC) in Home Assistant — designed to pair with [siku2/hass-komfovent-c5](https://github.com/siku2/hass-komfovent-c5).
 
-<img width="3864" height="1848" alt="Komfovent C5 Card preview" src="https://github.com/user-attachments/assets/8bda84c9-6ba8-4895-9a86-f62958b1908a" />
+### Light Theme
+![Komfovent C5 Card — Light Theme](https://raw.githubusercontent.com/gabrio79/lovelace-komfovent-c5-card/main/images/preview-light.png)
+
+### Dark Theme
+![Komfovent C5 Card — Dark Theme](https://raw.githubusercontent.com/gabrio79/lovelace-komfovent-c5-card/main/images/preview-dark.png)
+
+### Filter Alert & Active Post-Heater
+![Komfovent C5 Card — Filter Alert & Post-Heater](https://raw.githubusercontent.com/gabrio79/lovelace-komfovent-c5-card/main/images/preview-filter-alert.png)
 
 ## Features
 
@@ -20,7 +27,7 @@ A native, responsive, animated SVG Lovelace card (`custom:komfovent-c5-card`) to
 
 ## Installation
 
-### Option 1: HACS (Recommended)
+### Option 1: Home Assistant Marketplace / HACS (Recommended)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gabrio79&repository=lovelace-komfovent-c5-card&category=plugin)
 

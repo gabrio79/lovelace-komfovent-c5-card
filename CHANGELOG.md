@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.0.1] - 2026-12-02
+
+### Added
+- High-resolution Light, Dark, and Filter Alert preview screenshots in `images/` embedded in `README.md` for Home Assistant Marketplace / HACS catalog compliance.
+
+### Changed
+- Cleaned `hacs.json` for Home Assistant Marketplace 2026.11+ compatibility (removed deprecated `render_readme` and conflicting `content_in_root`).
+- Improved `<ha-card>` block rendering, dark-mode text contrast inheritance, and spacing between the right supply duct arrow and temperature readouts.
+
 ## [v1.0.0] - 2026-12-01
 
 ### Added
