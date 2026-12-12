@@ -247,7 +247,7 @@ class KomfoventC5Card extends HTMLElement {
     let eff = this.getRaw(this._config.efficiency);
     if (eff !== null) {
       const effNum = parseFloat(eff);
-      eff = isNaN(effNum) ? eff : `${effNum.toFixed(1)}%`;
+      eff = isNaN(effNum) ? this.escapeHtml(eff) : `${effNum.toFixed(1)}%`;
     }
 
     // Dynamic rotation timing (seconds per rotation)
